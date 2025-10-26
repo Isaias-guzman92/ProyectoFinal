@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Inicio</title>
+    <link rel="stylesheet" type="text/css" href="/assets/css/input.css" />
+    <style>
+        .btn-carrito-compra svg path,
+        .btn-carrito-compra2 svg path {
+            fill: #007bff; /* reemplaza var(--azul) */
+        }
+    </style>
+</head>
+<body>
+
+<h1>Demostración de Carrito de Compra Básico</h1>
+<h2>Elaborado con Java Spring Boot & Thymeleaf</h2>
+
+<div class="producto-cuadricula">
+    <div class="cuadricula-titulo">
+        <h3>Catálogo de productos</h3>
+    </div>
+
+    <div class="div-shopping-cart" th:if="${#lists.isNotEmpty(productos)}">
+        <form method="POST" th:action="@{/shopping-cart}">
+            <button class="btn-carrito-compra2 apa bor-rad4">
+                Carrito
+            </button>
+        </form>
+    </div>
+
+    <div class="producto-lista">
+        <div class="producto-item" th:each="producto : ${productos}">
+            <form method="post" th:action="@{/shopping-cart/{cod_usr}/agregar(cod_usr=${cod_usr})}">
+                <input type="hidden" name="id" th:value="${producto.idProducto}" />
+
+                <div class="producto-imagen">
+                    <img th:src="@{${producto.imagen}}" />
+                </div>
+                <div class="producto-pie-mosaico">
+                    <div class="producto-titulo" th:text="${producto.nombre}"></div>
+                    <div class="producto-precio" th:text="${producto.precio}"></div>
+                    <div class="producto-acciones">
+                        <input type="number" class="qty input-grande apa" name="cantidad" value="1" min="1" size="3" />
+                        <button class="ripple">Agregar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="/assets/js/home/index.js"></script>
+</body>
+</html>

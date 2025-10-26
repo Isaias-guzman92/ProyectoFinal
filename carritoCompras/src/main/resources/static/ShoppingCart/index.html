@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Carrito de Compra</title>
+    <link rel="stylesheet" href="/assets/css/style-shopping-cart.css" />
+    <link rel="stylesheet" href="/assets/css/globitos.css" />
+    <link rel="stylesheet" href="/assets/css/tblAgl.css" />
+</head>
+<body>
+
+<h1>Demostración de Carrito de Compra Básico</h1>
+<h2>Elaborado con Java Spring Boot & Thymeleaf</h2>
+
+<div class="producto-cuadricula" style="position: relative;">
+
+    <div class="cuadricula-titulo">
+        <h3>Carrito de compra</h3>
+    </div>
+
+    <div class="div-tit">
+        <a class="anc-cir apa" th:href="@{/}">
+            <!-- SVG flecha atrás -->
+        </a>
+
+        <a id="uiAncAct" class="anc-cir apa apa2 som" th:if="${#lists.isNotEmpty(productos)}"
+           th:href="@{/shopping-cart}">
+            <!-- SVG carrito -->
+        </a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(productos)}" class="div-tit-vacio apa">
+        <p>Tu carrito de compra está vacío</p>
+    </div>
+
+    <div th:if="${#lists.isEmpty(productos)}" class="body-balloon">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+    </div>
+
+    <div th:if="${#lists.isNotEmpty(productos)}" style="position: absolute; right: 0; top: 0;">
+        <a id="ancVaciarCarrito" class="btn-vaciar-carrito apa bor-rad3"
+           th:href="@{/shopping-cart/{cod_usr}/vaciar(cod_usr=${cod_usr})}">
+            Vaciar carrito
+        </a>
+    </div>
+
+    <table class="tbl-agl-v2 table-hover" th:if="${#lists.isNotEmpty(productos)}">
+        <thead>
+        <tr>
+            <th></th>
+            <th>Nombre</th>
+            <th>Código</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Sub Total</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="producto : ${productos}">
+            <td data-label="Producto">
+                <img th:src="@{/${producto.imagen}}" />
+            </td>
+            <td data-label="Nombre" th:text="${producto.nombre}"></td>
+            <td data-label="Código" th:text="${producto.codigo}"></td>
+            <td data-label="Cantidad" th:text="${producto.cantidad}"></td>
+            <td data-label="Precio" th:text="${producto.precio}"></td>
+            <td data-label="Sub Total" th:text="${producto.sub_total}"></td>
+            <td>
+                <a class="h-o-s-c" th:href="@{/shopping-cart/{id}/eliminar(id=${producto.idsc})}">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<script type="text/javascript" src="/assets/js/shopping-cart/index.js"></script>
+</body>
+</html>

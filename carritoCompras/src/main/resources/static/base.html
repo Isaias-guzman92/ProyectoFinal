@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" th:href="@{/assets/css/normalize.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/botones.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/cssMensajeFlash.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/cssLoading.css}" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;400;700&display=swap" rel="stylesheet" />
+
+    <!-- Bloque CSS adicional -->
+    <th:block th:replace="~{::css}"></th:block>
+
+    <title th:text="${pageTitle}">Mi Sitio</title>
+
+    <style>
+        <!-- Bloque style adicional -->
+        <th:block th:replace="~{::style}"></th:block>
+    </style>
+</head>
+
+<body>
+<!-- Mensajes flash -->
+<div th:each="mensaje : ${flashMensajes}">
+    <div th:class="'divFlashMensaje divFlashMensaje-' + ${mensaje.tipo} + ${mensaje.alt}">
+        <span th:text="${mensaje.cuerpo}"></span>
+    </div>
+</div>
+
+<!-- Loader -->
+<div id="loader" style="display: none">
+    <div id="circuleExtern">
+        <div id="circuleMedium">
+            <div id="circuleCenter"></div>
+        </div>
+    </div>
+</div>
+
+<label id="lblAjaxOculto" class="msjAjaxOculto"></label>
+<label id="lblAjax" class="msjAjax dn" style="display: none;"></label>
+
+<!-- Bloque Body -->
+<th:block th:replace="~{::body}"></th:block>
+
+<script th:src="@{/assets/js/jsBase.js}"></script>
+<script th:src="@{/assets/js/jsGen.js}"></script>
+<script th:src="@{/assets/js/jsAjax.js}"></script>
+<script th:src="@{/assets/js/comp/sweetalert.min/sweetalert.min.js}"></script>
+
+<!-- Bloque Script adicional -->
+<th:block th:replace="~{::script}"></th:block>
+</body>
+
+</html>
